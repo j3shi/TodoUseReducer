@@ -4,17 +4,28 @@ import React from 'react'
 type Props = {
     item: { id: string; text: string; done: boolean }
     onToggle: () => void
+    onRemove: () => void
 }
 
-export default function TaskRow({ item, onToggle }: Props) {
+export default function TaskRow({ item, onToggle, onRemove }: Props) {
   return (
-    <TouchableOpacity onPress={onToggle} style={styles.taskItem}>
-        <Text style={item.done ? styles.doneText : undefined}>{item.text}</Text>
-    </TouchableOpacity>
+    <View style={styles.container}>
+      <TouchableOpacity onPress={onToggle} style={styles.taskItem}>
+          <Text style={item.done ? styles.doneText : undefined}>{item.text}</Text>
+      </TouchableOpacity>
+      <TouchableOpacity onPress={onRemove} style={styles.taskItem}>
+        <Text style={styles.removeText}>[X]</Text>
+      </TouchableOpacity>
+    </View>
   )
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
   taskItem: {
     padding: 10,
     borderBottomWidth: 1,
@@ -23,5 +34,8 @@ const styles = StyleSheet.create({
   doneText: {
     textDecorationLine: 'line-through',
     color: 'gray',
+  },
+  removeText: {
+    color: 'red',
   }
 })
